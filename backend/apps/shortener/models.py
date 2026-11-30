@@ -1,6 +1,7 @@
-from django.db import models
-from apps.accounts.models import User
+from django.conf import settings
 from django.core.validators import URLValidator
+from django.db import models
+from django.utils import timezone
 
 # Create your models here.
 
@@ -11,7 +12,7 @@ class ShortenedURL(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     is_active = models.BooleanField(default=True)
-    user = models.ForeignKey(User, on_delete=models.CASCADE,related_name="shortened_urls")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,related_name="shortened_urls")
 
     def __str__(self):
         return self.short_code
